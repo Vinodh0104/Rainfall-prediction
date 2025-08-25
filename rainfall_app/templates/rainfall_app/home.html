@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainfall Prediction for Farmers</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'rainfall_app/styles.css' %}">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Rainfall Predictor</h1>
+            <p>Your reliable rainfall prediction for agriculture</p>
+            <p id="date-time"></p> <!-- Live Date & Time -->
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#weather">Weather</a></li>
+                <li><a href="#predict">Predict</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h2>Welcome to the Rainfall Prediction Tool</h2>
+        <p>Predict rainfall based on weather data to make better agricultural decisions.</p>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Welcome to <strong>Rainfall Predictor</strong>! 🌦️</p>
+        <p>We help farmers by predicting rainfall using <strong>advanced technology</strong>. Our system collects real-time weather data such as <strong>temperature, humidity, wind speed, and pressure</strong> to provide accurate rainfall predictions.</p>
+    </section>
+
+    <section id="location">
+        <h2>Your Location</h2>
+        <p id="location-details">Fetching your location...</p>
+    </section>
+
+    <section id="weather">
+        <h2>Live Weather Data</h2>
+        <p id="weather-loading">Fetching weather data...</p>
+        <div id="weather-info">
+            <div class="forecast-container">
+                <!-- Weather data will be dynamically inserted here -->
+            </div>
+        </div>
+        <p id="weather-error" style="color: red; display: none;"></p>
+    </section>
+    
+
+    <section id="predict">
+        <h2>Make a Prediction</h2>
+        <form id="prediction-form">
+            {% csrf_token %}
+            <label>Temperature (°C): <input type="number" id="temperature" step="any" required></label>
+            <label>Humidity (%): <input type="number" id="humidity" step="any" required></label>
+            <label>Dew Point (°C): <input type="number" id="dew_point" step="any" required></label>
+            <label>Cloud Cover (%): <input type="number" id="cloud" step="any" required></label>
+            <label>Sunshine (UV Index): <input type="number" id="sunshine" step="any" required></label>
+            <label>Wind Direction (°): <input type="number" id="wind_direction" step="any" required></label>
+            <label>Wind Speed (km/h): <input type="number" id="wind_speed" step="any" required></label>
+            <label>Pressure (hPa): <input type="number" id="pressure" step="any" required></label>
+            <button type="submit">Predict Rainfall</button>
+        </form>
+        <div id="prediction-result"></div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p><strong>Name:</strong> Lavanya, Vinodh, Sunil</p>
+        <p><strong>Email:</strong> <a href="mailto:dasarivinodh2004@gmail.com">dasarivinodh2004@gmail.com</a></p>
+    </section>
+
+    <footer>
+        <p>© 2025 Rainfall Predictor. All rights reserved.</p>
+    </footer>
+
+    <script src="{% static 'rainfall_app/script.js' %}"></script>
+</body>
+</html>
